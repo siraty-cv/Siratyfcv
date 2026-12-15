@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيرتي – أنشئ سيرتك الذاتية مجاناً وحمّلها PDF</title>
+<meta name="description" content="أداة مجانية لإنشاء سيرة ذاتية احترافية بالعربية في دقائق، مع معاينة مباشرة وتحميل PDF.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ec;--panel:#fff;--ink:#1c2333;--muted:#5d6577;--line:#d9d5cb;--accent:#0f5c6e;--cv:#2b4a6f}
+@media(prefers-color-scheme:dark){:root{--bg:#161a22;--panel:#1f2430;--ink:#eceff5;--muted:#a3abbd;--line:#363d4e;--accent:#5fc3d8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}
+header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+.btn{font:inherit;border:0;background:var(--accent);color:#fff;padding:9px 18px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;padding:20px;max-width:1300px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:1rem;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.panel h2:first-child{border:0;margin-top:0;padding:0}
+label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 2px}
+input,textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.item .rm{background:none;border:0;color:#b3382c;cursor:pointer;font:inherit;font-size:.85rem}
+.ad{margin:14px 0;min-height:90px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;text-align:center;padding:6px}
+.ad:empty{display:none}
+.premium{background:var(--bg);border-radius:10px;padding:12px;margin-top:14px;font-size:.9rem}
+.premium b{display:block;margin-bottom:4px}
+.tip{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+#gate{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#gate.on{display:flex}
+#gate .box{background:var(--panel);border-radius:14px;padding:20px;max-width:480px;width:100%;text-align:center}
+#gate h2{margin:0 0 4px;font-size:1.1rem}
+#gateAd{min-height:250px;border:1px dashed var(--line);border-radius:10px;margin:12px 0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+#gateAd ins{width:100%}
+/* CV */
+.photo{width:130px;height:130px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;border:3px solid rgba(255,255,255,.6)}
+#cv:not(.modern) .head{display:flex;align-items:center;gap:18px;text-align:right}
+#cv .head .photo{margin:0;width:110px;height:110px;border:3px solid var(--cv);flex:none}
+#cv.modern .head .photo{display:none}
+#cv.minimal .photo{border-radius:8px}
+.sheet-wrap{overflow:auto}
+#cv{background:#fff;color:#222;width:794px;min-height:1123px;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.15);display:flex;font-size:14px;line-height:1.65}
+#cv h1{margin:0;font-size:30px;line-height:1.2}
+#cv h3{margin:18px 0 6px;font-size:15px;color:var(--cv);border-bottom:2px solid var(--cv);padding-bottom:3px}
+#cv .job{margin-bottom:10px}
+#cv .job strong{display:block}
+#cv .job small{color:#666}
+#cv .main{flex:1;padding:36px}
+#cv .side{width:240px;padding:36px 22px;background:var(--cv);color:#fff}
+#cv .side h3{color:#fff;border-color:rgba(255,255,255,.5)}
+#cv .contact div{margin-bottom:4px;word-break:break-word}
+#cv .tags span{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:0 10px;margin:0 0 6px 6px;font-size:13px}
+#cv.classic{display:block;padding:36px}#cv.classic .side{display:none}
+#cv.classic .head{text-align:center;border-bottom:3px solid var(--cv);padding-bottom:12px}
+#cv.classic .main{padding:0}
+#cv.minimal{display:block;padding:44px}#cv.minimal .side{display:none}
+#cv.minimal h3{border:0;letter-spacing:.5px}#cv.minimal .main{padding:0}
+#cv:not(.modern) .contactline{color:#555}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+footer a{color:var(--accent)}
+@media print{
+ body{background:#fff}
+ header,.panel,.ad,footer,.premium,#gate{display:none!important}
+ body.locked #cv{display:none}
+ body.locked main::after{content:'لتحميل السيرة اضغط زر التحميل في الموقع أولاً';display:block;text-align:center;padding:60px;font-size:18px}
+ main{display:block;padding:0}
+ .sheet-wrap{overflow:visible}
+ #cv{box-shadow:none;width:100%;min-height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body class="locked">
+<header>
+  <div><h1>سيرتي</h1><p>سيرة ذاتية احترافية في دقائق، مجاناً</p></div>
+  <button class="btn" id="dl">تحميل PDF</button>
+</header>
+
+<main>
+<section class="panel" aria-label="بيانات السيرة">
+  <h2>القالب واللون</h2>
+  <div class="row">
+    <div><label for="tpl">القالب</label>
+      <select id="tpl"><option value="modern">عصري (شريط جانبي)</option><option value="classic">كلاسيكي</option><option value="minimal">بسيط</option></select></div>
+    <div><label for="color">اللون</label><input type="color" id="color" value="#2b4a6f"></div>
+  </div>
+
+  <h2>المعلومات الشخصية</h2>
+  <label for="name">الاسم الكامل</label><input id="name" value="أحمد بن علي">
+  <label for="title">المسمى الوظيفي</label><input id="title" value="مطوّر ويب">
+  <div class="row">
+    <div><label for="email">البريد الإلكتروني</label><input id="email" value="ahmed@example.com" dir="ltr"></div>
+    <div><label for="phone">الهاتف</label><input id="phone" value="+216 00 000 000" dir="ltr"></div>
+  </div>
+  <label for="city">المدينة</label><input id="city" value="قابس، تونس">
+  <label for="link">رابط (LinkedIn أو موقعك)</label><input id="link" dir="ltr" placeholder="linkedin.com/in/...">
+  <label for="photo">الصورة الشخصية</label>
+  <input type="file" id="photo" accept="image/*">
+  <small class="tip">استخدم صورة واضحة بخلفية بسيطة ولباس رسمي ونظرة مباشرة. تُقصّ تلقائياً من المنتصف على شكل مربع. <button class="rm" type="button" id="rmPhoto" style="background:none;border:0;color:#b3382c;cursor:pointer;font:inherit">إزالة الصورة</button></small>
+  <label for="summary">نبذة عنك</label>
+  <textarea id="summary">مطوّر ويب شغوف بصناعة واجهات سريعة وسهلة الاستخدام، مع خبرة في العمل ضمن فرق صغيرة وتسليم المشاريع في وقتها.</textarea>
+
+  <h2>الخبرات</h2>
+  <div id="jobs"></div>
+  <button class="btn alt" data-add="jobs">+ إضافة خبرة</button>
+
+  <h2>التعليم</h2>
+  <div id="edus"></div>
+  <button class="btn alt" data-add="edus">+ إضافة شهادة</button>
+
+  <h2>المهارات</h2>
+  <label for="skills">افصل بينها بفاصلة</label>
+  <input id="skills" value="HTML, CSS, JavaScript, التواصل, العمل الجماعي">
+
+  <h2>اللغات</h2>
+  <input id="langs" value="العربية (الأم), الفرنسية, الإنجليزية">
+
+  <div class="ad" id="adSlot"></div>
+
+  <div class="premium" id="premiumBox" hidden>
+    <b>تريد قوالب إضافية؟</b>
+    <span>احصل على حزمة قوالب مميزة بتصاميم أكثر.</span><br>
+    <a class="btn" id="premiumLink" href="#" target="_blank" rel="noopener" style="margin-top:8px">احصل عليها</a>
+  </div>
+</section>
+
+<section class="sheet-wrap" aria-label="معاينة السيرة">
+  <div id="cv" class="modern"></div>
+</section>
+</main>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="box">
+    <h2 id="gateT">سيرتك جاهزة للتحميل</h2>
+    <p style="margin:0;color:var(--muted);font-size:.9rem">شاهد الإعلان لدعم الموقع المجاني، ثم يُفعَّل زر التحميل.</p>
+    <div id="gateAd">مساحة الإعلان</div>
+    <button class="btn" id="gateGo" disabled>انتظر <span id="gateSec">15</span> ثانية</button>
+    <button class="btn alt" id="gateClose" type="button">إلغاء</button>
+  </div>
+</div>
+<footer>
+  <span id="donate" hidden><a id="donateLink" href="#" target="_blank" rel="noopener">ادعم الموقع بقهوة ☕</a> · </span>
+  بياناتك تبقى في متصفحك ولا تُرسل لأي خادم.
+</footer>
+
+<script>
+/* ===== إعدادات الربح: عدّلها بعد إنشاء حساباتك (كلها مجانية) ===== */
+const MONEY = {
+  adsenseClient: "",   // مثال: "ca-pub-1234567890123456" بعد قبول حسابك في AdSense
+  adsenseSlot: "",     // رقم وحدة الإعلان
+  premiumUrl: "",      // رابط منتجك على Gumroad أو Payhip (قوالب مدفوعة)
+  donateUrl: ""        // رابط Ko-fi أو Buy Me a Coffee
+};
+
+const $ = id => document.getElementById(id);
+let photoData = "";
+const esc = s => String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lines = s => String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
+
+const blank = {
+  jobs: () => `<label>المنصب</label><input data-k="a"><label>الشركة</label><input data-k="b"><label>الفترة</label><input data-k="c" placeholder="2022 - الآن"><label>الوصف</label><textarea data-k="d"></textarea>`,
+  edus: () => `<label>الشهادة</label><input data-k="a"><label>المؤسسة</label><input data-k="b"><label>السنة</label><input data-k="c">`
+};
+function addItem(kind, vals){
+  const d = document.createElement("div"); d.className="item";
+  d.innerHTML = blank[kind]() + `<button class="rm" type="button">حذف</button>`;
+  if(vals) d.querySelectorAll("[data-k]").forEach(el => el.value = vals[el.dataset.k]||"");
+  d.querySelector(".rm").onclick = () => { d.remove(); render(); };
+  $(kind).appendChild(d);
+}
+function read(kind){
+  return [...$(kind).children].map(it => {
+    const o={}; it.querySelectorAll("[data-k]").forEach(el=>o[el.dataset.k]=el.value); return o;
+  }).filter(o => o.a || o.b);
+}
+
+function render(){
+  const cv = $("cv");
+  cv.className = $("tpl").value;
+  cv.style.setProperty("--cv", $("color").value);
+  const jobs = read("jobs"), edus = read("edus");
+  const photoH = photoData ? `<img class="photo" src="${photoData}" alt="">` : "";
+  const contact = [$("email").value,$("phone").value,$("city").value,$("link").value].filter(Boolean);
+  const skills = lines($("skills").value), langs = lines($("langs").value);
+  const tags = a => `<div class="tags">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+  const jobsH = jobs.map(j=>`<div class="job"><strong>${esc(j.a)}${j.b?` – ${esc(j.b)}`:""}</strong><small>${esc(j.c)}</small><div>${esc(j.d)}</div></div>`).join("");
+  const edusH = edus.map(e=>`<div class="job"><strong>${esc(e.a)}</strong><small>${esc(e.b)}${e.c?` · ${esc(e.c)}`:""}</small></div>`).join("");
+  const sec = (t,h) => h ? `<h3>${t}</h3>${h}` : "";
+  cv.innerHTML = `
+   <div class="main">
+     <div class="head">${photoH}<div class="ht"><h1>${esc($("name").value)}</h1><div style="color:var(--cv);font-size:17px">${esc($("title").value)}</div>
+       <div class="contactline" style="margin-top:6px">${contact.map(esc).join(" | ")}</div></div></div>
+     ${sec("نبذة", `<div>${esc($("summary").value)}</div>`)}
+     ${sec("الخبرات", jobsH)}
+     ${sec("التعليم", edusH)}
+     <div class="inlineskills">${sec("المهارات", tags(skills))}${sec("اللغات", tags(langs))}</div>
+   </div>
+   <aside class="side">
+     ${photoH}<h3 style="margin-top:0">التواصل</h3>
+     <div class="contact">${contact.map(c=>`<div>${esc(c)}</div>`).join("")}</div>
+     ${sec("المهارات", tags(skills))}${sec("اللغات", tags(langs))}
+   </aside>`;
+  const modern = cv.classList.contains("modern");
+  cv.querySelector(".head").style.display = modern ? "block" : "";
+  cv.querySelector(".inlineskills").style.display = modern ? "none" : "";
+  if(modern) cv.querySelector(".head").querySelector(".contactline").style.display="none";
+  try{ localStorage.setItem("cv-data", JSON.stringify(snapshot())); }catch(e){}
+}
+function snapshot(){
+  const o={}; document.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>o[el.id]=el.value);
+  o._photo=photoData; o._jobs=read("jobs"); o._edus=read("edus"); return o;
+}
+
+document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { addItem(b.dataset.add); render(); });
+document.addEventListener("input", render);
+const AD_SECONDS = 15;
+let tick=null;
+const adHtml = () => `<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${MONEY.adsenseClient}" data-ad-slot="${MONEY.adsenseSlot}" data-ad-format="auto"></ins>`;
+function loadPhoto(f){
+  if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{
+    const m=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=400;
+    c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,400,400);
+    photoData=c.toDataURL("image/jpeg",.88);render();};im.src=r.result;};
+  r.readAsDataURL(f);
+}
+$("photo").onchange = e => loadPhoto(e.target.files[0]);
+$("rmPhoto").onclick = () => { photoData=""; $("photo").value=""; render(); };
+
+function closeGate(){ $("gate").classList.remove("on"); clearInterval(tick); }
+$("gateClose").onclick = closeGate;
+$("dl").onclick = () => {
+  if(!$("name").value.trim() || !$("email").value.trim()){ alert("أدخل الاسم والبريد الإلكتروني أولاً"); return; }
+  let left = AD_SECONDS;
+  $("gateSec").textContent = left; $("gateGo").disabled = true;
+  $("gateGo").innerHTML = 'انتظر <span id="gateSec">'+left+'</span> ثانية';
+  $("gate").classList.add("on");
+  if(MONEY.adsenseClient && MONEY.adsenseSlot){
+    $("gateAd").innerHTML = adHtml();
+    try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
+  }
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if(document.hidden) return;
+    left--;
+    if(left>0){ $("gateSec").textContent = left; return; }
+    clearInterval(tick);
+    $("gateGo").disabled = false; $("gateGo").textContent = "تحميل PDF الآن";
+  }, 1000);
+};
+$("gateGo").onclick = () => {
+  const old = document.title;
+  document.title = ($("name").value.trim() || "CV") + " - السيرة الذاتية";
+  closeGate();
+  document.body.classList.remove("locked");
+  window.onafterprint = () => { document.body.classList.add("locked"); document.title = old; };
+  setTimeout(() => window.print(), 100);
+};
+
+/* تحميل البيانات المحفوظة أو القيم الافتراضية */
+let saved=null; try{ saved = JSON.parse(localStorage.getItem("cv-data")||"null"); }catch(e){}
+if(saved){
+  photoData = saved._photo||"";
+  Object.keys(saved).forEach(k => { if(!k.startsWith("_") && $(k)) $(k).value = saved[k]; });
+  (saved._jobs||[]).forEach(v=>addItem("jobs",v)); (saved._edus||[]).forEach(v=>addItem("edus",v));
+}else{
+  addItem("jobs",{a:"مطوّر واجهات",b:"شركة المثال",c:"2022 - الآن",d:"بناء صفحات سريعة ومتجاوبة وتحسين تجربة المستخدم."});
+  addItem("edus",{a:"إجازة في الإعلامية",b:"جامعة قابس",c:"2021"});
+}
+
+/* تفعيل أماكن الربح فقط إذا أضفت الروابط */
+if(MONEY.adsenseClient && MONEY.adsenseSlot){
+  const s=document.createElement("script"); s.async=true;
+  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+MONEY.adsenseClient;
+  s.crossOrigin="anonymous"; document.head.appendChild(s);
+  $("adSlot").innerHTML=`<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${MONEY.adsenseClient}" data-ad-slot="${MONEY.adsenseSlot}" data-ad-format="auto"></ins>`;
+  s.onload=()=>{ try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){} };
+}
+if(MONEY.premiumUrl){ $("premiumBox").hidden=false; $("premiumLink").href=MONEY.premiumUrl; }
+if(MONEY.donateUrl){ $("donate").hidden=false; $("donateLink").href=MONEY.donateUrl; }
+
+render();
+</script>
+</body>
+</html>
